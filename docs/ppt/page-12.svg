@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#0b1220"/>
+  <rect x="0" y="0" width="9" height="540" fill="#ea8a1f"/>
+
+  <text x="96" y="330" fill="#2a2016" font-size="220" font-weight="bold" font-family="Microsoft YaHei">03</text>
+
+  <text x="430" y="238" fill="#ffffff" font-size="40" font-weight="bold" font-family="Microsoft YaHei">核心实现</text>
+  <text x="430" y="278" fill="#8fa3c7" font-size="16" font-family="Microsoft YaHei">数据入库 · 分析查询 · 可视化呈现</text>
+
+  <line x1="430" y1="306" x2="880" y2="306" stroke="#2a2016" stroke-width="1"/>
+
+  <g font-family="Microsoft YaHei" font-size="14">
+    <circle cx="438" cy="340" r="4" fill="#ea8a1f"/>
+    <text x="456" y="345" fill="#c7d3e6">145 万条数据怎么生成、怎么入库</text>
+    <circle cx="438" cy="374" r="4" fill="#ea8a1f"/>
+    <text x="456" y="379" fill="#c7d3e6">同一段 SQL 如何同时兼容两种数据库</text>
+    <circle cx="438" cy="408" r="4" fill="#ea8a1f"/>
+    <text x="456" y="413" fill="#c7d3e6">大屏如何在断网环境下依然能渲染</text>
+  </g>
+
+  <text x="880" y="500" fill="#475569" font-size="12" text-anchor="end" font-family="Microsoft YaHei">12 / 25</text>
+</svg>

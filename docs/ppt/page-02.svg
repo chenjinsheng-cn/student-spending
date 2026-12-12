@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#ffffff"/>
+  <rect x="0" y="0" width="960" height="4" fill="#2563eb"/>
+
+  <text x="56" y="88" fill="#16223a" font-size="28" font-weight="bold" font-family="Microsoft YaHei">汇报框架</text>
+  <text x="56" y="118" fill="#64748b" font-size="14" font-family="Microsoft YaHei">四部分，对应评分表的五个维度：内容组织 · 技术理解 · 实践展示 · 表达控制 · 现场答辩</text>
+
+  <g font-family="Microsoft YaHei">
+    <rect x="56" y="146" width="412" height="152" rx="8" fill="#f4f7fb" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="78" y="196" fill="#2563eb" font-size="30" font-weight="bold">01</text>
+    <text x="146" y="192" fill="#16223a" font-size="19" font-weight="bold">项目概述</text>
+    <text x="78" y="234" fill="#64748b" font-size="14">背景、目标与最终成果</text>
+    <text x="78" y="274" fill="#94a3b8" font-size="12">许念慈　20241002947</text>
+
+    <rect x="492" y="146" width="412" height="152" rx="8" fill="#f4f7fb" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="514" y="196" fill="#0d9488" font-size="30" font-weight="bold">02</text>
+    <text x="582" y="192" fill="#16223a" font-size="19" font-weight="bold">需求与设计</text>
+    <text x="514" y="234" fill="#64748b" font-size="14">功能拆解、总体架构与技术选型</text>
+    <text x="514" y="274" fill="#94a3b8" font-size="12">邓家乐　20241002962</text>
+
+    <rect x="56" y="318" width="412" height="152" rx="8" fill="#f4f7fb" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="78" y="368" fill="#ea8a1f" font-size="30" font-weight="bold">03</text>
+    <text x="146" y="364" fill="#16223a" font-size="19" font-weight="bold">核心实现</text>
+    <text x="78" y="406" fill="#64748b" font-size="14">数据入库、查询层与可视化三模块</text>
+    <text x="78" y="446" fill="#94a3b8" font-size="12">鲁瀚文　20241003113</text>
+
+    <rect x="492" y="318" width="412" height="152" rx="8" fill="#f4f7fb" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="514" y="368" fill="#dc2626" font-size="30" font-weight="bold">04</text>
+    <text x="582" y="364" fill="#16223a" font-size="19" font-weight="bold">部署与验证</text>
+    <text x="514" y="406" fill="#64748b" font-size="14">云端部署、性能实测与功能测试</text>
+    <text x="514" y="446" fill="#94a3b8" font-size="12">陈金生　20241003098</text>
+  </g>
+
+  <text x="904" y="506" fill="#94a3b8" font-size="12" text-anchor="end" font-family="Microsoft YaHei">2 / 25</text>
+</svg>

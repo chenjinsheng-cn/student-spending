@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#0b1220"/>
+  <rect x="0" y="0" width="9" height="540" fill="#ea8a1f"/>
+
+  <text x="56" y="46" fill="#ffffff" font-size="18" font-weight="bold" font-family="Microsoft YaHei">公网访问实拍　http://101.37.89.183:8000/</text>
+
+  <image x="76" y="62" width="810" height="400" href="../fig4-1-dashboard-public.png"/>
+
+  <rect x="76" y="474" width="810" height="36" rx="5" fill="#131c2e"/>
+  <text x="90" y="497" fill="#8fa3c7" font-size="12" font-family="Microsoft YaHei">顶部 6 个指标卡　·　中部 6 类图表（趋势 / 构成 / 时段 / 院系 / 商户 / 支付）　·　底部异常明细 z 从 21.52 到 7.34</text>
+
+  <text x="904" y="528" fill="#475569" font-size="12" text-anchor="end" font-family="Microsoft YaHei">16 / 25</text>
+</svg>

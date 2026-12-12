@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#0d9488"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#131c2e"/>
+      <stop offset="1" stop-color="#0b1220"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="540" fill="#0b1220"/>
+
+  <g stroke="#1c2740" stroke-width="1" opacity="0.55">
+    <line x1="640" y1="0" x2="960" y2="0"/>
+    <line x1="700" y1="0" x2="960" y2="90"/>
+    <line x1="760" y1="0" x2="960" y2="180"/>
+    <line x1="820" y1="0" x2="960" y2="270"/>
+    <line x1="880" y1="0" x2="960" y2="360"/>
+    <line x1="940" y1="0" x2="960" y2="450"/>
+  </g>
+
+  <rect x="0" y="0" width="9" height="540" fill="url(#bar)"/>
+  <rect x="9" y="0" width="180" height="540" fill="url(#fade)"/>
+
+  <text x="80" y="112" fill="#7c8db5" font-size="15" font-family="Microsoft YaHei">《云计算与大数据》课程报告</text>
+
+  <text x="80" y="204" fill="#ffffff" font-size="43" font-weight="bold" font-family="Microsoft YaHei">基于云计算的</text>
+  <text x="80" y="262" fill="#ffffff" font-size="43" font-weight="bold" font-family="Microsoft YaHei">学生消费数据分析与可视化</text>
+
+  <text x="80" y="312" fill="#8fa3c7" font-size="17" font-family="Microsoft YaHei">从数据建模到容器化部署的完整链路</text>
+
+  <line x1="80" y1="352" x2="880" y2="352" stroke="#243049" stroke-width="1"/>
+
+  <text x="80" y="386" fill="#5d6f94" font-size="13" font-family="Microsoft YaHei">课题成员</text>
+
+  <text x="80" y="420" fill="#c7d3e6" font-size="15" font-family="Microsoft YaHei">许念慈　20241002947</text>
+  <text x="80" y="450" fill="#c7d3e6" font-size="15" font-family="Microsoft YaHei">邓家乐　20241002962</text>
+  <text x="500" y="420" fill="#c7d3e6" font-size="15" font-family="Microsoft YaHei">鲁瀚文　20241003113</text>
+  <text x="500" y="450" fill="#c7d3e6" font-size="15" font-family="Microsoft YaHei">陈金生　20241003098</text>
+
+  <line x1="80" y1="478" x2="880" y2="478" stroke="#243049" stroke-width="1"/>
+
+  <text x="80" y="506" fill="#5d6f94" font-size="13" font-family="Microsoft YaHei">信息科学与技术学院（网络空间安全学院）　|　2026 年 12 月</text>
+  <text x="880" y="506" fill="#2563eb" font-size="13" text-anchor="end" font-family="Microsoft YaHei">演示地址 101.37.89.183:8000</text>
+</svg>

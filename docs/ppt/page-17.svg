@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#0b1220"/>
+  <rect x="0" y="0" width="9" height="540" fill="#dc2626"/>
+
+  <text x="96" y="330" fill="#2a1414" font-size="220" font-weight="bold" font-family="Microsoft YaHei">04</text>
+
+  <text x="430" y="238" fill="#ffffff" font-size="40" font-weight="bold" font-family="Microsoft YaHei">部署与验证</text>
+  <text x="430" y="278" fill="#8fa3c7" font-size="16" font-family="Microsoft YaHei">云端环境 · 容器状态 · 性能实测 · 功能测试</text>
+
+  <line x1="430" y1="306" x2="880" y2="306" stroke="#2a1414" stroke-width="1"/>
+
+  <g font-family="Microsoft YaHei" font-size="14">
+    <circle cx="438" cy="340" r="4" fill="#dc2626"/>
+    <text x="456" y="345" fill="#c7d3e6">从一台空机器到公网可访问，实际耗时与踩过的坑</text>
+    <circle cx="438" cy="374" r="4" fill="#dc2626"/>
+    <text x="456" y="379" fill="#c7d3e6">8 个接口的真实耗时，以及调优前后的对比</text>
+    <circle cx="438" cy="408" r="4" fill="#dc2626"/>
+    <text x="456" y="413" fill="#c7d3e6">4 个测试用例的实际结果</text>
+  </g>
+
+  <text x="880" y="500" fill="#475569" font-size="12" text-anchor="end" font-family="Microsoft YaHei">17 / 25</text>
+</svg>

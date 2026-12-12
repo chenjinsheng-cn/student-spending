@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#ffffff"/>
+  <rect x="0" y="0" width="960" height="4" fill="#2563eb"/>
+
+  <text x="56" y="88" fill="#16223a" font-size="28" font-weight="bold" font-family="Microsoft YaHei">三项可检查的交付目标</text>
+  <text x="56" y="118" fill="#64748b" font-size="14" font-family="Microsoft YaHei">不使用“提升管理效率”这类无法度量的表述，每一项都对应可截图、可运行、可复现的证据</text>
+
+  <g font-family="Microsoft YaHei">
+    <line x1="56" y1="146" x2="904" y2="146" stroke="#e2e8f0" stroke-width="1"/>
+
+    <text x="56" y="204" fill="#2563eb" font-size="40" font-weight="bold">G1</text>
+    <text x="140" y="184" fill="#16223a" font-size="17" font-weight="bold">完成一套可在浏览器访问的消费数据分析平台</text>
+    <text x="140" y="212" fill="#475569" font-size="14">包含总览、趋势、构成、时段、院系、商户、支付方式、异常检测共 8 类分析视图</text>
+    <text x="904" y="184" fill="#94a3b8" font-size="12" text-anchor="end">验收证据</text>
+    <text x="904" y="208" fill="#0d9488" font-size="13" text-anchor="end">公网访问 + 大屏截图</text>
+
+    <line x1="56" y1="240" x2="904" y2="240" stroke="#e2e8f0" stroke-width="1"/>
+
+    <text x="56" y="300" fill="#0d9488" font-size="40" font-weight="bold">G2</text>
+    <text x="140" y="280" fill="#16223a" font-size="17" font-weight="bold">145 万条流水入库并建立索引，关键接口响应不超过 3 秒</text>
+    <text x="140" y="308" fill="#475569" font-size="14">为高频查询字段建立索引，把聚合计算下推到数据库执行</text>
+    <text x="904" y="280" fill="#94a3b8" font-size="12" text-anchor="end">验收证据</text>
+    <text x="904" y="304" fill="#0d9488" font-size="13" text-anchor="end">8 个接口耗时实测表</text>
+
+    <line x1="56" y1="336" x2="904" y2="336" stroke="#e2e8f0" stroke-width="1"/>
+
+    <text x="56" y="396" fill="#ea8a1f" font-size="40" font-weight="bold">G3</text>
+    <text x="140" y="376" fill="#16223a" font-size="17" font-weight="bold">容器化部署到云服务器，公网可访问且可重复部署</text>
+    <text x="140" y="404" fill="#475569" font-size="14">应用与数据库双容器编排，数据卷持久化，一键脚本从空机器到服务可用</text>
+    <text x="904" y="376" fill="#94a3b8" font-size="12" text-anchor="end">验收证据</text>
+    <text x="904" y="400" fill="#0d9488" font-size="13" text-anchor="end">容器状态 + 部署脚本</text>
+
+    <line x1="56" y1="432" x2="904" y2="432" stroke="#e2e8f0" stroke-width="1"/>
+  </g>
+
+  <rect x="56" y="456" width="848" height="42" rx="6" fill="#f4f7fb"/>
+  <text x="76" y="482" fill="#475569" font-size="13" font-family="Microsoft YaHei">目标设定原则：可验证 —— 每一个 G 都能在答辩现场用一条命令或一张截图证明</text>
+
+  <text x="904" y="520" fill="#94a3b8" font-size="12" text-anchor="end" font-family="Microsoft YaHei">4 / 25</text>
+</svg>

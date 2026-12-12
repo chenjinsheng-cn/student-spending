@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    width: 1240px; background:#ffffff;
+    font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    color:#1f2937; padding:22px 30px;
+  }
+
+  .lane { margin-bottom:14px; }
+  .lane:last-of-type { margin-bottom:0; }
+  .lane-head {
+    display:flex; align-items:center; gap:9px; margin-bottom:9px;
+  }
+  .lane-head .idx {
+    width:20px; height:20px; border-radius:50%; background:#2563eb; color:#fff;
+    font-size:11.5px; display:flex; align-items:center; justify-content:center;
+    font-weight:600; flex:0 0 auto;
+  }
+  .lane-head .name { font-size:13px; font-weight:600; color:#1e3a8a; letter-spacing:.3px; }
+  .lane-head .desc { font-size:11.5px; color:#94a3b8; margin-left:2px; }
+
+  .flow {
+    display:flex; align-items:stretch; gap:0;
+    border:1.5px dashed #c3cfe0; border-radius:10px;
+    background:#fbfcfe; padding:13px 14px;
+  }
+
+  .step {
+    flex:1; border:1.5px solid #9fb3c8; border-radius:8px;
+    background:#ffffff; padding:9px 8px;
+    display:flex; flex-direction:column; justify-content:center;
+    text-align:center; min-height:62px;
+  }
+  .step .t { font-size:12.5px; color:#1e293b; line-height:1.4; }
+  .step .s { font-size:11px; color:#64748b; margin-top:3px; line-height:1.35; }
+  .step.blue  { background:#e8f2ff; border-color:#6fa8dc; }
+  .step.green { background:#e9f7ef; border-color:#6fbf8b; }
+  .step.amber { background:#fff4e3; border-color:#e0b070; }
+  .step.teal  { background:#e6f7f6; border-color:#5fb3ab; }
+  .step.gray  { background:#f1f5f9; border-color:#b6c2d4; }
+
+  .ar {
+    flex:0 0 34px; display:flex; align-items:center; justify-content:center;
+    position:relative;
+  }
+  .ar::before {
+    content:""; position:absolute; left:4px; right:12px; top:50%;
+    height:1.6px; background:#94a3b8;
+  }
+  .ar::after {
+    content:""; position:absolute; right:6px; top:50%;
+    transform:translateY(-50%);
+    border-top:5px solid transparent; border-bottom:5px solid transparent;
+    border-left:8px solid #94a3b8;
+  }
+  .ar .lbl {
+    position:absolute; top:calc(50% - 17px); left:50%;
+    transform:translateX(-50%); background:#fbfcfe; padding:0 4px;
+    font-size:10.5px; color:#64748b; white-space:nowrap;
+  }
+
+  .note {
+    margin-top:8px; font-size:11.5px; color:#64748b;
+    padding-left:31px; line-height:1.6;
+  }
+  .note b { color:#475569; font-weight:600; }
+</style>
+</head>
+<body>
+
+<!-- 泳道 1：离线 -->
+<div class="lane">
+  <div class="lane-head">
+    <div class="idx">1</div>
+    <div class="name">离线数据链路</div>
+    <div class="desc">把 136 MB 原始 CSV 变成可分析的结构化数据，只在首次部署时执行一次</div>
+  </div>
+  <div class="flow">
+    <div class="step green">
+      <div class="t">数据生成</div>
+      <div class="s">data/generate.py<br>按校园消费规律建模</div>
+    </div>
+    <div class="ar"><span class="lbl">写入</span></div>
+    <div class="step">
+      <div class="t">原始流水</div>
+      <div class="s">data/raw/*.csv<br>145.2 万条 / 136 MB</div>
+    </div>
+    <div class="ar"><span class="lbl">块读取</span></div>
+    <div class="step">
+      <div class="t">批量入库</div>
+      <div class="s">scripts/load_data.py<br>建表 + 建索引 + 200k/批</div>
+    </div>
+    <div class="ar"><span class="lbl">SQL</span></div>
+    <div class="step teal">
+      <div class="t">PostgreSQL</div>
+      <div class="s">transactions 表<br>143.8 秒完成</div>
+    </div>
+  </div>
+</div>
+
+<!-- 泳道 2：容器启动 -->
+<div class="lane">
+  <div class="lane-head">
+    <div class="idx">2</div>
+    <div class="name">容器启动流程</div>
+    <div class="desc">docker compose up 之后 app 容器入口脚本的四步动作</div>
+  </div>
+  <div class="flow">
+    <div class="step gray">
+      <div class="t">等待数据库</div>
+      <div class="s">轮询 SELECT 1<br>最长 60 秒</div>
+    </div>
+    <div class="ar"><span class="lbl">就绪</span></div>
+    <div class="step gray">
+      <div class="t">检查数据状态</div>
+      <div class="s">COUNT(*) FROM<br>transactions</div>
+    </div>
+    <div class="ar"><span class="lbl">判断</span></div>
+    <div class="step amber">
+      <div class="t">为空则入库<br>非空则跳过</div>
+      <div class="s">首次 2–4 分钟<br>重复启动秒级</div>
+    </div>
+    <div class="ar"><span class="lbl">完成</span></div>
+    <div class="step blue">
+      <div class="t">启动 Uvicorn</div>
+      <div class="s">0.0.0.0:8000<br>2 个 worker</div>
+    </div>
+  </div>
+</div>
+
+<!-- 泳道 3：在线 -->
+<div class="lane">
+  <div class="lane-head">
+    <div class="idx">3</div>
+    <div class="name">在线请求链路</div>
+    <div class="desc">用户打开大屏后，每次刷新的完整数据流；聚合全部下推到数据库执行</div>
+  </div>
+  <div class="flow">
+    <div class="step blue">
+      <div class="t">浏览器</div>
+      <div class="s">index.html<br>8 个 fetch 并发</div>
+    </div>
+    <div class="ar"><span class="lbl">HTTP</span></div>
+    <div class="step">
+      <div class="t">路由分发</div>
+      <div class="s">app/main.py<br>FastAPI 装饰器</div>
+    </div>
+    <div class="ar"><span class="lbl">调用</span></div>
+    <div class="step green">
+      <div class="t">查询层</div>
+      <div class="s">app/queries.py<br>拼装聚合 SQL</div>
+    </div>
+    <div class="ar"><span class="lbl">下推</span></div>
+    <div class="step teal">
+      <div class="t">数据库聚合</div>
+      <div class="s">GROUP BY / 索引<br>0.4–4 秒</div>
+    </div>
+    <div class="ar"><span class="lbl">JSON</span></div>
+    <div class="step blue">
+      <div class="t">图表渲染</div>
+      <div class="s">ECharts<br>7 图 + 1 表</div>
+    </div>
+  </div>
+</div>
+
+<div class="note">
+  <b>分界点</b>：两条链路的交汇处是数据库。离线链路只写不读，在线链路只读不写，因此入库脚本与查询接口可以独立演进；
+  把 GROUP BY 下推到数据库而非回传应用层，是接口在 145 万行数据上仍能保持秒级响应的关键设计。
+</div>
+
+</body>
+</html>

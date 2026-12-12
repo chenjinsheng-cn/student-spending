@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#ffffff"/>
+  <rect x="0" y="0" width="960" height="4" fill="#0d9488"/>
+
+  <text x="56" y="88" fill="#16223a" font-size="28" font-weight="bold" font-family="Microsoft YaHei">功能需求：五项，按数据流向组织</text>
+  <text x="56" y="118" fill="#64748b" font-size="14" font-family="Microsoft YaHei">入库模块把原始流水变成可查询数据 → 分析接口完成聚合 → 前端呈现为图表；运维接口独立于业务之外</text>
+
+  <rect x="56" y="142" width="848" height="40" fill="#eef2f7"/>
+  <g font-family="Microsoft YaHei" font-size="13" fill="#475569">
+    <text x="76" y="168">编号</text>
+    <text x="140" y="168">功能</text>
+    <text x="330" y="168">输入 → 处理 → 输出</text>
+    <text x="800" y="168">优先级</text>
+  </g>
+
+  <g font-family="Microsoft YaHei" font-size="14">
+    <rect x="56" y="182" width="848" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="76" y="216" fill="#2563eb" font-weight="bold">F1</text>
+    <text x="140" y="216" fill="#16223a">消费总览统计</text>
+    <text x="330" y="216" fill="#475569">聚合全量流水 → 输出总金额、笔数、学生数、人均月消费</text>
+    <text x="800" y="216" fill="#dc2626">高</text>
+
+    <rect x="56" y="238" width="848" height="56" fill="#fafbfd" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="76" y="272" fill="#2563eb" font-weight="bold">F2</text>
+    <text x="140" y="272" fill="#16223a">多维分布分析</text>
+    <text x="330" y="272" fill="#475569">按月 / 类别 / 时段 / 院系 / 商户 / 支付方式分组聚合</text>
+    <text x="800" y="272" fill="#dc2626">高</text>
+
+    <rect x="56" y="294" width="848" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="76" y="328" fill="#2563eb" font-weight="bold">F3</text>
+    <text x="140" y="328" fill="#16223a">异常消费检测</text>
+    <text x="330" y="328" fill="#475569">学生-月度聚合金額 → z-score → 输出超阈值样本</text>
+    <text x="800" y="328" fill="#ea8a1f">中</text>
+
+    <rect x="56" y="350" width="848" height="56" fill="#fafbfd" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="76" y="384" fill="#2563eb" font-weight="bold">F4</text>
+    <text x="140" y="384" fill="#16223a">可视化大屏</text>
+    <text x="330" y="384" fill="#475569">接收 8 个接口 JSON → 渲染 7 类图表 + 1 张明细表</text>
+    <text x="800" y="384" fill="#dc2626">高</text>
+
+    <rect x="56" y="406" width="848" height="56" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="76" y="440" fill="#2563eb" font-weight="bold">F5</text>
+    <text x="140" y="440" fill="#16223a">健康检查与运维</text>
+    <text x="330" y="440" fill="#475569">探测服务运行时长与数据库连通性，供容器编排探活</text>
+    <text x="800" y="440" fill="#64748b">低</text>
+  </g>
+
+  <text x="904" y="506" fill="#94a3b8" font-size="12" text-anchor="end" font-family="Microsoft YaHei">7 / 25</text>
+</svg>

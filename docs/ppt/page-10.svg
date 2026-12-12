@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#ffffff"/>
+  <rect x="0" y="0" width="960" height="4" fill="#0d9488"/>
+
+  <text x="56" y="86" fill="#16223a" font-size="28" font-weight="bold" font-family="Microsoft YaHei">技术选型：每一项都有“不选另一个”的理由</text>
+  <text x="56" y="114" fill="#64748b" font-size="14" font-family="Microsoft YaHei">第一依据不是“哪个更流行”，而是“哪个能让运行环境的不确定性最小”</text>
+
+  <g font-family="Microsoft YaHei">
+    <text x="56" y="152" fill="#94a3b8" font-size="12">本项目选用</text>
+    <text x="300" y="152" fill="#94a3b8" font-size="12">放弃的方案</text>
+    <text x="560" y="152" fill="#94a3b8" font-size="12">理由</text>
+    <line x1="56" y1="162" x2="904" y2="162" stroke="#e2e8f0" stroke-width="1"/>
+
+    <rect x="56" y="172" width="848" height="56" rx="5" fill="#f8fafc"/>
+    <text x="72" y="206" fill="#0d9488" font-size="15" font-weight="bold">FastAPI 0.166</text>
+    <text x="300" y="206" fill="#64748b" font-size="14">Flask / Django</text>
+    <text x="560" y="206" fill="#16223a" font-size="13">原生异步支持；自动生成 OpenAPI 文档，联调与演示时更直观</text>
+
+    <rect x="56" y="236" width="848" height="56" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="72" y="270" fill="#0d9488" font-size="15" font-weight="bold">PostgreSQL 16</text>
+    <text x="300" y="270" fill="#64748b" font-size="14">MySQL 8</text>
+    <text x="560" y="270" fill="#16223a" font-size="13">窗口函数与分析型查询更强；16-alpine 镜像仅 307 MB</text>
+
+    <rect x="56" y="300" width="848" height="56" rx="5" fill="#f8fafc"/>
+    <text x="72" y="334" fill="#0d9488" font-size="15" font-weight="bold">ECharts 本地化</text>
+    <text x="300" y="334" fill="#64748b" font-size="14">CDN 引入</text>
+    <text x="560" y="334" fill="#16223a" font-size="13">断网或内网环境也能渲染，截图与演示不会出现空白图</text>
+
+    <rect x="56" y="364" width="848" height="56" rx="5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="72" y="398" fill="#0d9488" font-size="15" font-weight="bold">Docker Compose</text>
+    <text x="300" y="398" fill="#64748b" font-size="14">Kubernetes</text>
+    <text x="560" y="398" fill="#16223a" font-size="13">两容器规模下，K8s 的运维成本远超收益</text>
+
+    <rect x="56" y="428" width="848" height="56" rx="5" fill="#f8fafc"/>
+    <text x="72" y="462" fill="#0d9488" font-size="15" font-weight="bold">SQLAlchemy 2.1</text>
+    <text x="300" y="462" fill="#64748b" font-size="14">手写 SQL 字符串拼接</text>
+    <text x="560" y="462" fill="#16223a" font-size="13">表定义与连接池统一管理，同时支持 SQLite 与 PostgreSQL</text>
+  </g>
+
+  <text x="904" y="506" fill="#94a3b8" font-size="12" text-anchor="end" font-family="Microsoft YaHei">10 / 25</text>
+</svg>

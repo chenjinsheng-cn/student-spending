@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <marker id="ar2" orient="auto-start-reverse" markerWidth="7" markerHeight="7" refX="5" refY="2.5">
+      <path d="M0,0 L5,2.5 L0,5 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <rect x="0" y="0" width="960" height="4" fill="#0d9488"/>
+
+  <text x="56" y="80" fill="#16223a" font-size="26" font-weight="bold" font-family="Microsoft YaHei">数据处理流程：三条链路，一个分界点</text>
+
+  <g font-family="Microsoft YaHei">
+    <circle cx="68" cy="126" r="10" fill="#0d9488"/>
+    <text x="68" y="131" fill="#ffffff" font-size="11" text-anchor="middle">1</text>
+    <text x="88" y="131" fill="#16223a" font-size="14" font-weight="bold">离线数据链路</text>
+    <text x="200" y="131" fill="#94a3b8" font-size="12">只在首次部署执行一次</text>
+
+    <rect x="56" y="146" width="848" height="14" fill="#f8fafc"/>
+    <rect x="64" y="142" width="150" height="26" rx="4" fill="#f0fdf7" stroke="#9fdcc4"/>
+    <text x="139" y="159" fill="#16223a" font-size="12" text-anchor="middle">generate.py</text>
+    <line x1="220" y1="155" x2="244" y2="155" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ar2)"/>
+    <rect x="250" y="142" width="150" height="26" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="325" y="159" fill="#16223a" font-size="12" text-anchor="middle">raw/*.csv</text>
+    <line x1="406" y1="155" x2="430" y2="155" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ar2)"/>
+    <rect x="436" y="142" width="150" height="26" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="511" y="159" fill="#16223a" font-size="12" text-anchor="middle">load_data.py</text>
+    <line x1="592" y1="155" x2="616" y2="155" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ar2)"/>
+    <rect x="622" y="142" width="274" height="26" rx="4" fill="#e6f7f4" stroke="#7fd3c6"/>
+    <text x="759" y="159" fill="#0d9488" font-size="12" text-anchor="middle">PostgreSQL · 143.8 秒 · 145 万行</text>
+
+    <circle cx="68" cy="222" r="10" fill="#0d9488"/>
+    <text x="68" y="227" fill="#ffffff" font-size="11" text-anchor="middle">2</text>
+    <text x="88" y="227" fill="#16223a" font-size="14" font-weight="bold">容器启动流程</text>
+    <text x="200" y="227" fill="#94a3b8" font-size="12">docker compose up 之后</text>
+
+    <rect x="56" y="242" width="848" height="14" fill="#f8fafc"/>
+    <rect x="64" y="238" width="150" height="26" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="139" y="255" fill="#16223a" font-size="12" text-anchor="middle">等库就绪 60s</text>
+    <line x1="220" y1="251" x2="244" y2="251" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ar2)"/>
+    <rect x="250" y="238" width="150" height="26" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="325" y="255" fill="#16223a" font-size="12" text-anchor="middle">检查数据状态</text>
+    <line x1="406" y1="251" x2="430" y2="251" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ar2)"/>
+    <rect x="436" y="238" width="190" height="26" rx="4" fill="#fef6ea" stroke="#e8c08a"/>
+    <text x="531" y="255" fill="#16223a" font-size="12" text-anchor="middle">空则入库 / 非空跳过</text>
+    <line x1="632" y1="251" x2="656" y2="251" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ar2)"/>
+    <rect x="662" y="238" width="234" height="26" rx="4" fill="#eef4ff" stroke="#b9cdf0"/>
+    <text x="779" y="255" fill="#2563eb" font-size="12" text-anchor="middle">启动 Uvicorn 2 worker</text>
+
+    <circle cx="68" cy="318" r="10" fill="#0d9488"/>
+    <text x="68" y="323" fill="#ffffff" font-size="11" text-anchor="middle">3</text>
+    <text x="88" y="323" fill="#16223a" font-size="14" font-weight="bold">在线请求链路</text>
+    <text x="200" y="323" fill="#94a3b8" font-size="12">每次刷新页面时的完整数据流</text>
+
+    <rect x="56" y="338" width="848" height="14" fill="#f8fafc"/>
+    <rect x="64" y="334" width="120" height="26" rx="4" fill="#eef4ff" stroke="#b9cdf0"/>
+    <text x="124" y="351" fill="#16223a" font-size="12" text-anchor="middle">浏览器</text>
+    <line x1="190" y1="347" x2="206" y2="347" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ar2)"/>
+    <rect x="212" y="334" width="120" height="26" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="272" y="351" fill="#16223a" font-size="12" text-anchor="middle">FastAPI</text>
+    <line x1="338" y1="347" x2="354" y2="347" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ar2)"/>
+    <rect x="360" y="334" width="130" height="26" rx="4" fill="#f0fdf7" stroke="#9fdcc4"/>
+    <text x="425" y="351" fill="#16223a" font-size="12" text-anchor="middle">queries.py</text>
+    <line x1="496" y1="347" x2="512" y2="347" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ar2)"/>
+    <rect x="518" y="334" width="130" height="26" rx="4" fill="#e6f7f4" stroke="#7fd3c6"/>
+    <text x="583" y="351" fill="#16223a" font-size="12" text-anchor="middle">DB 聚合</text>
+    <line x1="654" y1="347" x2="670" y2="347" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ar2)"/>
+    <rect x="676" y="334" width="100" height="26" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="726" y="351" fill="#16223a" font-size="12" text-anchor="middle">JSON</text>
+    <line x1="782" y1="347" x2="798" y2="347" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#ar2)"/>
+    <rect x="804" y="334" width="92" height="26" rx="4" fill="#eef4ff" stroke="#b9cdf0"/>
+    <text x="850" y="351" fill="#16223a" font-size="12" text-anchor="middle">ECharts</text>
+  </g>
+
+  <rect x="56" y="396" width="848" height="76" rx="6" fill="#0b1220"/>
+  <text x="76" y="424" fill="#8fa3c7" font-size="13" font-family="Microsoft YaHei">分界点</text>
+  <text x="76" y="450" fill="#e2e8f0" font-size="14" font-family="Microsoft YaHei">两条链路的交汇处是数据库：离线链路只写、在线链路只读，因此入库脚本与查询接口可以独立演进</text>
+
+  <text x="904" y="506" fill="#94a3b8" font-size="12" text-anchor="end" font-family="Microsoft YaHei">9 / 25</text>
+</svg>

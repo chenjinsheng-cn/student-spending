@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <marker id="ar4" orient="auto-start-reverse" markerWidth="8" markerHeight="8" refX="6" refY="3">
+      <path d="M0,0 L6,3 L0,6 z" fill="#cbd5e1"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <rect x="0" y="0" width="960" height="4" fill="#dc2626"/>
+
+  <text x="56" y="84" fill="#16223a" font-size="26" font-weight="bold" font-family="Microsoft YaHei">改进方向：按投入产出比排序</text>
+  <text x="56" y="110" fill="#64748b" font-size="13" font-family="Microsoft YaHei">前三项可在现有架构上直接实施，第四项涉及成本决策</text>
+
+  <g font-family="Microsoft YaHei">
+    <rect x="56" y="146" width="190" height="196" rx="8" fill="#f0fdf7" stroke="#9fdcc4" stroke-width="1.5"/>
+    <text x="72" y="174" fill="#0d9488" font-size="11" font-weight="bold">立即见效</text>
+    <text x="72" y="212" fill="#0d9488" font-size="30" font-weight="bold">01</text>
+    <text x="72" y="244" fill="#16223a" font-size="14" font-weight="bold">建物化视图</text>
+    <text x="72" y="272" fill="#475569" font-size="11.5">把 dept / overview /</text>
+    <text x="72" y="290" fill="#475569" font-size="11.5">merchant 的聚合结果</text>
+    <text x="72" y="308" fill="#475569" font-size="11.5">固化，4 秒降到毫秒</text>
+
+    <line x1="252" y1="244" x2="272" y2="244" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#ar4)"/>
+
+    <rect x="278" y="146" width="190" height="196" rx="8" fill="#f0fdf7" stroke="#9fdcc4" stroke-width="1.5"/>
+    <text x="294" y="174" fill="#0d9488" font-size="11" font-weight="bold">立即见效</text>
+    <text x="294" y="212" fill="#0d9488" font-size="30" font-weight="bold">02</text>
+    <text x="294" y="244" fill="#16223a" font-size="14" font-weight="bold">结果缓存</text>
+    <text x="294" y="272" fill="#475569" font-size="11.5">进程内或 Redis 缓存</text>
+    <text x="294" y="290" fill="#475569" font-size="11.5">5 分钟；参数组合</text>
+    <text x="294" y="308" fill="#475569" font-size="11.5">有限，命中率高</text>
+
+    <line x1="474" y1="244" x2="494" y2="244" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#ar4)"/>
+
+    <rect x="500" y="146" width="190" height="196" rx="8" fill="#fef9f0" stroke="#e8c08a" stroke-width="1.5"/>
+    <text x="516" y="174" fill="#ea8a1f" font-size="11" font-weight="bold">需改查询层</text>
+    <text x="516" y="212" fill="#ea8a1f" font-size="30" font-weight="bold">03</text>
+    <text x="516" y="244" fill="#16223a" font-size="14" font-weight="bold">统计下推</text>
+    <text x="516" y="272" fill="#475569" font-size="11.5">异常检测改用窗口</text>
+    <text x="516" y="290" fill="#475569" font-size="11.5">函数与 CTE，消除</text>
+    <text x="516" y="308" fill="#475569" font-size="11.5">全量数据回传</text>
+
+    <line x1="696" y1="244" x2="716" y2="244" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#ar4)"/>
+
+    <rect x="722" y="146" width="182" height="196" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="738" y="174" fill="#64748b" font-size="11" font-weight="bold">成本上升</text>
+    <text x="738" y="212" fill="#94a3b8" font-size="30" font-weight="bold">04</text>
+    <text x="738" y="244" fill="#16223a" font-size="14" font-weight="bold">拆分部署</text>
+    <text x="738" y="272" fill="#475569" font-size="11.5">数据库迁 RDS，应用</text>
+    <text x="738" y="290" fill="#475569" font-size="11.5">多副本 + 负载均衡，</text>
+    <text x="738" y="308" fill="#475569" font-size="11.5">解决单点与并发</text>
+  </g>
+
+  <rect x="56" y="366" width="848" height="96" rx="8" fill="#0b1220"/>
+  <text x="76" y="394" fill="#8fa3c7" font-size="12" font-family="Microsoft YaHei">如果还有两周时间，会优先做 01 + 02</text>
+  <text x="76" y="420" fill="#e2e8f0" font-size="13" font-family="Microsoft YaHei">这两项都不改业务代码，只加一层物化视图和缓存，就能把最慢的两个接口从 4 秒压到 100 毫秒内</text>
+  <text x="76" y="446" fill="#64748b" font-size="12" font-family="Microsoft YaHei">03 需要重写 anomaly 的 SQL，04 涉及每月成本从几元升到数十元，性价比对学生项目不划算</text>
+
+  <text x="904" y="506" fill="#94a3b8" font-size="12" text-anchor="end" font-family="Microsoft YaHei">24 / 25</text>
+</svg>

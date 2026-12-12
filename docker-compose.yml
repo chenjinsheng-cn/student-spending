@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: ssp-db
+    environment:
+      POSTGRES_USER: ssp
+      POSTGRES_PASSWORD: ssp_pwd_2026
+      POSTGRES_DB: ssp
+      TZ: Asia/Shanghai
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ssp -d ssp"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    networks: [ssp]
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: student-spending:1.0.0
+    container_name: ssp-app
+    environment:
+      DATABASE_URL: postgresql+psycopg2://ssp:ssp_pwd_2026@db:5432/ssp
+      TZ: Asia/Shanghai
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [ssp]
+
+volumes:
+  pgdata:
+
+networks:
+  ssp:
+    driver: bridge

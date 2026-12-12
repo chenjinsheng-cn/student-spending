@@ -1,0 +1,10 @@
+.venv/
+.edgeprof/
+__pycache__/
+*.pyc
+data/*.db
+data/processed/
+docs/*.png
+.git/
+.review/
+*.log

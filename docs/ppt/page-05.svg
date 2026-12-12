@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#0b1220"/>
+  <rect x="0" y="0" width="9" height="540" fill="#2563eb"/>
+
+  <text x="64" y="96" fill="#7c8db5" font-size="14" font-family="Microsoft YaHei">最终成果</text>
+  <text x="64" y="140" fill="#ffffff" font-size="30" font-weight="bold" font-family="Microsoft YaHei">四个数字说明这套系统做到了什么</text>
+
+  <line x1="64" y1="176" x2="896" y2="176" stroke="#243049" stroke-width="1"/>
+
+  <g font-family="Microsoft YaHei">
+    <text x="64" y="266" fill="#ffffff" font-size="46" font-weight="bold">145.2</text>
+    <text x="196" y="266" fill="#8fa3c7" font-size="18">万</text>
+    <text x="64" y="300" fill="#64748b" font-size="14">消费流水条数</text>
+    <text x="64" y="324" fill="#475569" font-size="12">1,451,786 行</text>
+
+    <line x1="296" y1="206" x2="296" y2="336" stroke="#243049" stroke-width="1"/>
+
+    <text x="336" y="266" fill="#ffffff" font-size="46" font-weight="bold">2,355</text>
+    <text x="474" y="266" fill="#8fa3c7" font-size="18">万</text>
+    <text x="336" y="300" fill="#64748b" font-size="14">累计消费金额（元）</text>
+    <text x="336" y="324" fill="#475569" font-size="12">23,548,856.19 元</text>
+
+    <line x1="568" y1="206" x2="568" y2="336" stroke="#243049" stroke-width="1"/>
+
+    <text x="608" y="266" fill="#ffffff" font-size="46" font-weight="bold">8</text>
+    <text x="640" y="266" fill="#8fa3c7" font-size="18">类</text>
+    <text x="608" y="300" fill="#64748b" font-size="14">分析视图</text>
+    <text x="608" y="324" fill="#475569" font-size="12">总览 / 趋势 / 构成 / 时段…</text>
+
+    <line x1="752" y1="206" x2="752" y2="336" stroke="#243049" stroke-width="1"/>
+
+    <text x="792" y="266" fill="#ffffff" font-size="46" font-weight="bold">2</text>
+    <text x="820" y="266" fill="#8fa3c7" font-size="18">个</text>
+    <text x="792" y="300" fill="#64748b" font-size="14">容器，均 healthy</text>
+    <text x="792" y="324" fill="#475569" font-size="12">app + db</text>
+  </g>
+
+  <line x1="64" y1="366" x2="896" y2="366" stroke="#243049" stroke-width="1"/>
+
+  <text x="64" y="404" fill="#8fa3c7" font-size="14" font-family="Microsoft YaHei">数据跨度 2024-09 至 2026-06，覆盖 1,500 名学生、4 个学期、21 个月</text>
+  <text x="64" y="434" fill="#8fa3c7" font-size="14" font-family="Microsoft YaHei">部署形态：阿里云轻量应用服务器（2 核 2G）+ Docker Compose 双容器</text>
+  <text x="64" y="464" fill="#8fa3c7" font-size="14" font-family="Microsoft YaHei">访问方式：公网 IP 直接访问，无需登录；接口文档自动生成</text>
+
+  <rect x="64" y="486" width="832" height="1" fill="#243049"/>
+  <text x="896" y="516" fill="#475569" font-size="12" text-anchor="end" font-family="Microsoft YaHei">5 / 25</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#ffffff"/>
+  <rect x="0" y="0" width="960" height="4" fill="#ea8a1f"/>
+
+  <text x="56" y="84" fill="#16223a" font-size="26" font-weight="bold" font-family="Microsoft YaHei">模块3　可视化大屏：为什么不用前端框架</text>
+  <text x="56" y="110" fill="#64748b" font-size="13" font-family="Microsoft YaHei">目标：把分析结果呈现为可读图表，并保证在断网或内网环境下也能正常渲染</text>
+
+  <g font-family="Microsoft YaHei">
+    <rect x="56" y="136" width="470" height="52" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="76" y="158" fill="#16223a" font-size="14" font-weight="bold">原生 JavaScript</text>
+    <text x="76" y="178" fill="#64748b" font-size="12">页面只有一个，引入 React/Vue 的构建链会显著增加部署复杂度</text>
+
+    <rect x="56" y="200" width="470" height="52" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="76" y="222" fill="#16223a" font-size="14" font-weight="bold">ECharts 本地化</text>
+    <text x="76" y="242" fill="#64748b" font-size="12">1.0 MB 静态资源随镜像分发，不依赖 CDN，断网也能渲染</text>
+
+    <rect x="56" y="264" width="470" height="52" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="76" y="286" fill="#16223a" font-size="14" font-weight="bold">8 个接口并发请求</text>
+    <text x="76" y="306" fill="#64748b" font-size="12">Promise 并发发起，首屏加载不等串行</text>
+
+    <rect x="56" y="328" width="470" height="52" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="76" y="350" fill="#16223a" font-size="14" font-weight="bold">失败隔离</text>
+    <text x="76" y="370" fill="#64748b" font-size="12">单接口失败时顶部提示，不阻塞其余图表渲染</text>
+
+    <rect x="56" y="400" width="470" height="66" rx="6" fill="#0b1220"/>
+    <text x="76" y="428" fill="#8fa3c7" font-size="12">页面构成</text>
+    <text x="76" y="452" fill="#e2e8f0" font-size="14">6 个指标卡 + 6 类图表 + 1 张异常明细表</text>
+
+    <rect x="552" y="136" width="352" height="330" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="568" y="152" width="320" height="42" rx="4" fill="#eef4ff"/>
+    <text x="728" y="179" fill="#2563eb" font-size="12" text-anchor="middle">6 个指标卡</text>
+
+    <rect x="568" y="204" width="320" height="96" rx="4" fill="#f0fdf7"/>
+    <text x="728" y="258" fill="#0d9488" font-size="12" text-anchor="middle">月度趋势（折线 + 柱状）</text>
+
+    <rect x="568" y="310" width="152" height="88" rx="4" fill="#fef9f0"/>
+    <text x="644" y="358" fill="#ea8a1f" font-size="11" text-anchor="middle">类别构成</text>
+    <rect x="736" y="310" width="152" height="88" rx="4" fill="#fef9f0"/>
+    <text x="812" y="358" fill="#ea8a1f" font-size="11" text-anchor="middle">24 小时分布</text>
+
+    <rect x="568" y="408" width="320" height="42" rx="4" fill="#fdf2f2"/>
+    <text x="728" y="435" fill="#dc2626" font-size="12" text-anchor="middle">异常明细表（z ≥ 3）</text>
+  </g>
+
+  <text x="904" y="512" fill="#94a3b8" font-size="12" text-anchor="end" font-family="Microsoft YaHei">15 / 25</text>
+</svg>

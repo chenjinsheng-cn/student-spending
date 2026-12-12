@@ -1,0 +1,32 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# ---- 数据（由 data/generate.py 以固定种子 20241116 生成，可复现，不纳入版本库）----
+data/raw/*.csv
+data/*.db
+!data/raw/.gitkeep
+
+# ---- 运行时 ----
+pgdata/
+*.log
+.edgeprof/
+.edgeprof2/
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 临时与备份 ----
+~$*
+*.tmp
+*.bak
+_template_test.docx

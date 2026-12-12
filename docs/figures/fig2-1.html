@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    width: 1240px; background:#ffffff;
+    font-family:"Microsoft YaHei","Segoe UI",sans-serif;
+    color:#1f2937; padding:26px 30px;
+  }
+  .title { font-size:15px; color:#64748b; letter-spacing:.5px; margin-bottom:16px; text-align:center; }
+
+  .band {
+    border:1.5px dashed #b6c2d4; border-radius:10px;
+    background:#fafcff; padding:12px 16px 14px; margin-bottom:0;
+    position:relative;
+  }
+  .band.cloud { background:#f6f9ff; border-color:#93b4e0; }
+  .band-title {
+    font-size:12.5px; color:#2563eb; font-weight:600;
+    letter-spacing:.4px; margin-bottom:10px;
+  }
+  .band-title .sub { color:#94a3b8; font-weight:400; margin-left:8px; font-size:11.5px; }
+
+  .row { display:flex; align-items:center; gap:10px; }
+
+  .box {
+    flex:1; text-align:center; padding:11px 8px;
+    border:1.5px solid #9fb3c8; border-radius:8px;
+    background:#ffffff; font-size:13px; line-height:1.5; color:#1e293b;
+  }
+  .box.blue  { background:#e8f2ff; border-color:#6fa8dc; }
+  .box.green { background:#e9f7ef; border-color:#6fbf8b; }
+  .box.amber { background:#fff4e3; border-color:#e0b070; }
+  .box.gray  { background:#f1f5f9; border-color:#b6c2d4; }
+  .box .small { display:block; font-size:11.5px; color:#64748b; margin-top:3px; }
+
+  .group {
+    border:1.5px solid #9fb3c8; border-radius:9px;
+    background:#ffffff; padding:10px 13px 12px; margin-bottom:0;
+  }
+  .group-title {
+    font-size:12.5px; font-weight:600; color:#0f766e;
+    margin-bottom:9px; letter-spacing:.3px;
+  }
+  .group-title .tag { color:#94a3b8; font-weight:400; font-size:11.5px; margin-left:6px; }
+
+  .chips { display:flex; gap:8px; flex-wrap:wrap; }
+  .chip {
+    flex:1; min-width:150px; text-align:center;
+    padding:8px 6px; border:1px solid #cbd5e1; border-radius:6px;
+    background:#f8fafc; font-size:12px; color:#334155;
+  }
+
+  .arrow-v {
+    height:34px; position:relative; display:flex;
+    align-items:center; justify-content:center;
+  }
+  .arrow-v::before {
+    content:""; position:absolute; top:0; bottom:10px; left:50%;
+    width:2px; background:#94a3b8; transform:translateX(-50%);
+  }
+  .arrow-v::after {
+    content:""; position:absolute; bottom:0; left:50%;
+    transform:translateX(-50%);
+    border-left:6px solid transparent; border-right:6px solid transparent;
+    border-top:9px solid #94a3b8;
+  }
+  .arrow-v .lab {
+    position:relative; z-index:1; background:#ffffff;
+    padding:0 8px; font-size:11.5px; color:#475569;
+  }
+  .arrow-v.short { height:26px; }
+
+  .h-arrow { font-size:16px; color:#94a3b8; flex:0 0 auto; }
+
+  .note {
+    margin-top:10px; font-size:11.5px; color:#64748b;
+    text-align:center; letter-spacing:.2px;
+  }
+  .legend {
+    margin-top:16px; display:flex; gap:18px; justify-content:center;
+    font-size:11.5px; color:#64748b;
+  }
+  .legend i { display:inline-block; width:12px; height:12px; border-radius:3px;
+    border:1.5px solid #9fb3c8; margin-right:5px; vertical-align:-2px; }
+</style>
+</head>
+<body>
+
+<div class="band">
+  <div class="band-title">用户层</div>
+  <div class="row">
+    <div class="box blue">可视化大屏<span class="small">index.html + ECharts</span></div>
+    <div class="box gray">接口文档<span class="small">Swagger UI /docs</span></div>
+  </div>
+</div>
+
+<div class="arrow-v"><span class="lab">HTTP / JSON　:8000</span></div>
+
+<!-- 云服务器 + 容器 -->
+<div class="band cloud">
+  <div class="band-title">云服务器<span class="sub">阿里云轻量应用服务器 · 2 核 2G · Alibaba Cloud Linux 3.2104</span></div>
+
+  <div class="group">
+    <div class="group-title">app 容器<span class="tag">python:3.12-slim · Uvicorn 2 worker</span></div>
+    <div class="chips">
+      <div class="chip">路由层<br>app/main.py</div>
+      <div class="chip">查询层<br>app/queries.py</div>
+      <div class="chip">数据访问<br>app/db.py</div>
+      <div class="chip">静态资源<br>web/ + ECharts</div>
+      <div class="chip">健康检查<br>/health</div>
+    </div>
+  </div>
+
+  <div class="arrow-v short"><span class="lab">SQLAlchemy 2.1 + psycopg2</span></div>
+
+  <div class="group">
+    <div class="group-title">db 容器<span class="tag">postgres:16-alpine</span></div>
+    <div class="chips">
+      <div class="chip">students<br>1,500 行</div>
+      <div class="chip">transactions<br>145 万行 · 7 个索引</div>
+      <div class="chip">数据卷 pgdata<br>持久化</div>
+    </div>
+  </div>
+
+  <div class="note">Docker Compose 编排　·　内部网络 ssp　·　数据库端口不映射到宿主机</div>
+</div>
+
+<div class="arrow-v"><span class="lab">离线链路　·　容器首次启动由 entrypoint.sh 自动执行</span></div>
+
+<!-- 数据处理 -->
+<div class="band">
+  <div class="band-title">数据处理</div>
+  <div class="row">
+    <div class="box green">数据生成<span class="small">data/generate.py　pandas + numpy</span></div>
+    <div class="h-arrow">→</div>
+    <div class="box">原始流水<span class="small">data/raw/*.csv　136 MB</span></div>
+    <div class="h-arrow">→</div>
+    <div class="box">批量入库<span class="small">scripts/load_data.py</span></div>
+  </div>
+</div>
+
+<div class="legend">
+  <span><i style="background:#e8f2ff;border-color:#6fa8dc"></i>接入与展示</span>
+  <span><i style="background:#ffffff;border-color:#0f766e"></i>应用与数据库容器</span>
+  <span><i style="background:#e9f7ef;border-color:#6fbf8b"></i>离线数据处理</span>
+</div>
+
+</body>
+</html>

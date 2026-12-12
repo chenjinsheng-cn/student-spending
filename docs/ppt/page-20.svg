@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#ffffff"/>
+  <rect x="0" y="0" width="960" height="4" fill="#dc2626"/>
+
+  <text x="56" y="82" fill="#16223a" font-size="26" font-weight="bold" font-family="Microsoft YaHei">部署踩到的三个坑，以及怎么定位的</text>
+  <text x="56" y="108" fill="#64748b" font-size="13" font-family="Microsoft YaHei">三个都不是代码错误，而是环境与云平台配置 —— 容器化没有消除差异，只是把差异集中到了少数配置点</text>
+
+  <g font-family="Microsoft YaHei">
+    <rect x="56" y="128" width="278" height="266" rx="8" fill="#fdf2f2" stroke="#f0c4c4" stroke-width="1"/>
+    <text x="76" y="156" fill="#dc2626" font-size="12" font-weight="bold">坑 1　构建失败</text>
+    <text x="76" y="182" fill="#16223a" font-size="13" font-weight="bold">Could not find a</text>
+    <text x="76" y="201" fill="#16223a" font-size="13" font-weight="bold">version that satisfies</text>
+    <text x="76" y="220" fill="#16223a" font-size="13" font-weight="bold">fastapi==0.166.0</text>
+    <line x1="76" y1="234" x2="314" y2="234" stroke="#f0c4c4" stroke-width="1"/>
+    <text x="76" y="256" fill="#64748b" font-size="11">原因</text>
+    <text x="76" y="276" fill="#475569" font-size="12">清华 PyPI 源在容器内</text>
+    <text x="76" y="294" fill="#475569" font-size="12">不可达，pip 静默失败</text>
+    <text x="76" y="312" fill="#475569" font-size="12">后返回空版本列表</text>
+    <text x="76" y="342" fill="#0d9488" font-size="11" font-weight="bold">解决</text>
+    <text x="76" y="362" fill="#0d9488" font-size="12">改用阿里云 PyPI 源</text>
+
+    <rect x="342" y="128" width="278" height="266" rx="8" fill="#fef9f0" stroke="#e8c08a" stroke-width="1"/>
+    <text x="362" y="156" fill="#ea8a1f" font-size="12" font-weight="bold">坑 2　拉取镜像失败</text>
+    <text x="362" y="182" fill="#16223a" font-size="13" font-weight="bold">no such host:</text>
+    <text x="362" y="201" fill="#16223a" font-size="13" font-weight="bold">docker.mirrors</text>
+    <text x="362" y="220" fill="#16223a" font-size="13" font-weight="bold">.ustc.edu.cn</text>
+    <line x1="362" y1="234" x2="600" y2="234" stroke="#e8c08a" stroke-width="1"/>
+    <text x="362" y="256" fill="#64748b" font-size="11">原因</text>
+    <text x="362" y="276" fill="#475569" font-size="12">USTC 镜像加速器</text>
+    <text x="362" y="294" fill="#475569" font-size="12">已停止服务，域名</text>
+    <text x="362" y="312" fill="#475569" font-size="12">无法解析</text>
+    <text x="362" y="342" fill="#0d9488" font-size="11" font-weight="bold">解决</text>
+    <text x="362" y="362" fill="#0d9488" font-size="12">换 daocloud + 1ms.run</text>
+
+    <rect x="628" y="128" width="276" height="266" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="648" y="156" fill="#2563eb" font-size="12" font-weight="bold">坑 3　公网访问超时</text>
+    <text x="648" y="182" fill="#16223a" font-size="13" font-weight="bold">8000 端口 TIMEOUT</text>
+    <text x="648" y="201" fill="#16223a" font-size="13" font-weight="bold">22 端口 OPEN</text>
+    <line x1="648" y1="234" x2="884" y2="234" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="648" y="256" fill="#64748b" font-size="11">原因</text>
+    <text x="648" y="276" fill="#475569" font-size="12">轻量服务器默认只</text>
+    <text x="648" y="294" fill="#475569" font-size="12">放行 80/443/22/ICMP</text>
+    <text x="648" y="312" fill="#475569" font-size="12">没有 8000</text>
+    <text x="648" y="342" fill="#0d9488" font-size="11" font-weight="bold">解决</text>
+    <text x="648" y="362" fill="#0d9488" font-size="12">控制台添加 TCP 8000</text>
+  </g>
+
+  <rect x="56" y="412" width="848" height="64" rx="6" fill="#0b1220"/>
+  <text x="76" y="440" fill="#8fa3c7" font-size="12" font-family="Microsoft YaHei">排查方法论</text>
+  <text x="76" y="462" fill="#e2e8f0" font-size="13" font-family="Microsoft YaHei">报错信息只讲现象不讲原因 —— 用最小验证（容器内 curl、端口探测、源可达性测试）把问题切成可证伪的小块</text>
+
+  <text x="904" y="512" fill="#94a3b8" font-size="12" text-anchor="end" font-family="Microsoft YaHei">20 / 25</text>
+</svg>

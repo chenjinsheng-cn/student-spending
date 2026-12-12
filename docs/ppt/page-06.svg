@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#0b1220"/>
+  <rect x="0" y="0" width="9" height="540" fill="#0d9488"/>
+
+  <text x="96" y="330" fill="#1c2740" font-size="220" font-weight="bold" font-family="Microsoft YaHei">02</text>
+
+  <text x="430" y="238" fill="#ffffff" font-size="40" font-weight="bold" font-family="Microsoft YaHei">需求与设计</text>
+  <text x="430" y="278" fill="#8fa3c7" font-size="16" font-family="Microsoft YaHei">功能拆解 · 总体架构 · 技术选型</text>
+
+  <line x1="430" y1="306" x2="880" y2="306" stroke="#243049" stroke-width="1"/>
+
+  <g font-family="Microsoft YaHei" font-size="14">
+    <circle cx="438" cy="340" r="4" fill="#0d9488"/>
+    <text x="456" y="345" fill="#c7d3e6">5 项功能需求，按“数据—分析—呈现—运维”四条线组织</text>
+    <circle cx="438" cy="374" r="4" fill="#0d9488"/>
+    <text x="456" y="379" fill="#c7d3e6">三层架构，关键决策是把聚合计算下推到数据库</text>
+    <circle cx="438" cy="408" r="4" fill="#0d9488"/>
+    <text x="456" y="413" fill="#c7d3e6">技术选型以“减少运行环境不确定性”为第一依据</text>
+  </g>
+
+  <text x="880" y="500" fill="#475569" font-size="12" text-anchor="end" font-family="Microsoft YaHei">6 / 25</text>
+</svg>

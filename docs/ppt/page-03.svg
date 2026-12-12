@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#ffffff"/>
+  <rect x="0" y="0" width="960" height="4" fill="#2563eb"/>
+
+  <text x="56" y="88" fill="#16223a" font-size="28" font-weight="bold" font-family="Microsoft YaHei">校园一卡通数据：体量大、拿不到、来不及</text>
+  <text x="56" y="118" fill="#64748b" font-size="14" font-family="Microsoft YaHei">这三个特征共同决定了：必须把数据做成一条可查询、可交互、可预警的在线链路</text>
+
+  <g font-family="Microsoft YaHei">
+    <rect x="56" y="150" width="278" height="196" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="56" y="150" width="278" height="4" rx="2" fill="#2563eb"/>
+    <circle cx="88" cy="190" r="16" fill="#e8f0fe"/>
+    <text x="88" y="196" fill="#2563eb" font-size="16" text-anchor="middle" font-weight="bold">1</text>
+    <text x="116" y="196" fill="#16223a" font-size="19" font-weight="bold">体量大</text>
+    <text x="80" y="240" fill="#475569" font-size="14">一个学年即可产生</text>
+    <text x="80" y="264" fill="#475569" font-size="14">百万级消费流水</text>
+    <text x="80" y="300" fill="#94a3b8" font-size="12">食堂 / 超市 / 水电 / 洗衣 / 打印</text>
+    <text x="80" y="322" fill="#94a3b8" font-size="12">场景高度分散</text>
+
+    <rect x="350" y="150" width="278" height="196" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="350" y="150" width="278" height="4" rx="2" fill="#0d9488"/>
+    <circle cx="382" cy="190" r="16" fill="#e0f2f1"/>
+    <text x="382" y="196" fill="#0d9488" font-size="16" text-anchor="middle" font-weight="bold">2</text>
+    <text x="410" y="196" fill="#16223a" font-size="19" font-weight="bold">只在校园内网</text>
+    <text x="374" y="240" fill="#475569" font-size="14">数据产生于校内</text>
+    <text x="374" y="264" fill="#475569" font-size="14">一卡通业务系统</text>
+    <text x="374" y="300" fill="#94a3b8" font-size="12">外部系统无法直接获取</text>
+    <text x="374" y="322" fill="#94a3b8" font-size="12">涉及敏感个人信息</text>
+
+    <rect x="644" y="150" width="260" height="196" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <rect x="644" y="150" width="260" height="4" rx="2" fill="#ea8a1f"/>
+    <circle cx="676" cy="190" r="16" fill="#fef3e2"/>
+    <text x="676" y="196" fill="#ea8a1f" font-size="16" text-anchor="middle" font-weight="bold">3</text>
+    <text x="704" y="196" fill="#16223a" font-size="19" font-weight="bold">时效性强</text>
+    <text x="668" y="240" fill="#475569" font-size="14">异常消费需在</text>
+    <text x="668" y="264" fill="#475569" font-size="14">数天内被发现</text>
+    <text x="668" y="300" fill="#94a3b8" font-size="12">月末人工汇总</text>
+    <text x="668" y="322" fill="#94a3b8" font-size="12">已失去管理价值</text>
+  </g>
+
+  <rect x="56" y="382" width="848" height="72" rx="8" fill="#0b1220"/>
+  <text x="80" y="414" fill="#8fa3c7" font-size="13" font-family="Microsoft YaHei">现有方式</text>
+  <text x="80" y="440" fill="#e2e8f0" font-size="15" font-family="Microsoft YaHei">月末导出 Excel → 人工做透视表 → 下发静态报表：周期长、易出错、无法按需下钻与多维交叉</text>
+
+  <text x="904" y="506" fill="#94a3b8" font-size="12" text-anchor="end" font-family="Microsoft YaHei">3 / 25</text>
+</svg>

@@ -1,0 +1,123 @@
+============================================================================
+  云服务器部署与运行证据
+  采集时间：2026-12-11 15:56:32
+  主机：101.37.89.183   Alibaba Cloud Linux 3.2104 U12 (OpenAnolis)
+  规格：2 vCPU / 2 GiB / ESSD 40 GiB
+============================================================================
+
+
+### 系统信息
+$ cat /etc/os-release | grep PRETTY; uname -r; nproc; free -m | head -2
+PRETTY_NAME="Alibaba Cloud Linux 3.2104 U12 (OpenAnolis Edition)"
+5.10.134-19.1.al8.x86_64
+2
+              total        used        free      shared  buff/cache   available
+Mem:           1870         833         274         242        1156        1037
+
+
+### 容器状态
+$ cd /opt/student-spending && docker compose ps
+NAME      IMAGE                    COMMAND                  SERVICE   CREATED          STATUS                        PORTS
+ssp-app   student-spending:1.0.0   "./scripts/entrypoin…"   app       11 minutes ago   Up 11 minutes (healthy)       0.0.0.0:8000->8000/tcp, :::8000->8000/tcp
+ssp-db    postgres:16-alpine       "docker-entrypoint.s…"   db        11 minutes ago   Up About a minute (healthy)   5432/tcp
+
+
+### 资源占用
+$ docker stats --no-stream --format 'table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.MemPerc}}'
+NAME      CPU %     MEM USAGE / LIMIT     MEM %
+ssp-app   0.37%     165MiB / 1.827GiB     8.82%
+ssp-db    0.00%     262.5MiB / 1.827GiB   14.03%
+
+
+### 镜像清单
+$ docker images --format 'table {{.Repository}}\t{{.Tag}}\t{{.Size}}'
+REPOSITORY         TAG         SIZE
+student-spending   1.0.0       483MB
+postgres           16-alpine   307MB
+python             3.12-slim   119MB
+
+
+### 磁盘使用
+$ df -h / | tail -1
+/dev/vda3        40G  6.9G   31G  19% /
+
+
+### 数据规模
+$ docker exec ssp-db psql -U ssp -d ssp -t -c "SELECT COUNT(*) FROM transactions;" | tr -d ' '; docker exec ssp-db psql -U ssp -d ssp -t -c "SELECT ROUND(SUM(amount)::numeric,2) FROM transactions;" | tr -d ' '
+1451786
+
+23548856.19
+
+
+### 索引清单
+$ docker exec ssp-db psql -U ssp -d ssp -c "\di"
+List of relations
+ Schema |       Name        | Type  | Owner |    Table     
+--------+-------------------+-------+-------+--------------
+ public | ix_tx_amount      | index | ssp   | transactions
+ public | ix_tx_category    | index | ssp   | transactions
+ public | ix_tx_semester    | index | ssp   | transactions
+ public | ix_tx_student     | index | ssp   | transactions
+ public | ix_tx_ts          | index | ssp   | transactions
+ public | students_pkey     | index | ssp   | students
+ public | transactions_pkey | index | ssp   | transactions
+(7 rows)
+
+
+### PG 调优参数
+$ docker exec ssp-db psql -U ssp -d ssp -t -c "SELECT name || ' = ' || setting FROM pg_settings WHERE name IN ('shared_buffers','effective_cache_size','work_mem','random_page_cost') ORDER BY name;"
+effective_cache_size = 98304
+ random_page_cost = 1.1
+ shared_buffers = 32768
+ work_mem = 32768
+
+
+### 健康检查
+$ curl -s http://127.0.0.1:8000/health
+{"status":"ok","uptime_sec":527.5,"database":"db:5432/ssp"}
+
+
+### 接口耗时（服务端，两轮）
+$ for r in 1 2; do echo "-- round $r --"; for ep in overview trend category hourly dept merchant payment 'anomaly?z=3&limit=5'; do printf '%-26s ' "$ep"; curl -s -o /dev/null -w '%{time_total}s\n' "http://127.0.0.1:8000/api/$ep"; done; done
+-- round 1 --
+overview                   2.544671s
+trend                      1.204735s
+category                   0.445748s
+hourly                     1.205939s
+dept                       3.960509s
+merchant                   0.471138s
+payment                    0.486138s
+anomaly?z=3&limit=5        1.093792s
+-- round 2 --
+overview                   2.555943s
+trend                      1.211988s
+category                   0.452046s
+hourly                     1.172649s
+dept                       4.034284s
+merchant                   0.436180s
+payment                    0.429550s
+anomaly?z=3&limit=5        1.118678s
+
+
+### entrypoint 日志
+$ docker logs ssp-app 2>&1 | head -20
+[entrypoint] waiting for database...
+[entrypoint] database ready (1s)
+[entrypoint] checking dataset...
+[entrypoint] loading raw CSV into database (first run only)...
+engine: postgresql+psycopg2://ssp:***@db:5432/ssp
+schema created
+students loaded: 1,500  (0.2s)
+transactions loaded: 1,451,786  (143.1s)
+verify: rows=1,451,786  amount=23,548,856.19
+done in 143.8s
+[entrypoint] starting api server...
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started parent process [1]
+INFO:     Started server process [42]
+INFO:     Waiting for application startup.
+INFO:     Started server process [43]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:60750 - "GET /health HTTP/1.1" 200 OK

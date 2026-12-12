@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#ffffff"/>
+  <rect x="0" y="0" width="960" height="4" fill="#0d9488"/>
+
+  <text x="56" y="86" fill="#16223a" font-size="28" font-weight="bold" font-family="Microsoft YaHei">关键设计决策：为什么把计算下推到数据库</text>
+  <text x="56" y="114" fill="#64748b" font-size="14" font-family="Microsoft YaHei">这是整个项目最重要的一次取舍，直接决定了接口能不能在 145 万行数据上做到秒级响应</text>
+
+  <g font-family="Microsoft YaHei">
+    <rect x="56" y="146" width="400" height="228" rx="8" fill="#fdf2f2" stroke="#f0c4c4" stroke-width="1"/>
+    <text x="80" y="182" fill="#dc2626" font-size="17" font-weight="bold">应用层聚合</text>
+    <text x="80" y="212" fill="#475569" font-size="14">把 145 万行读进 Python</text>
+    <text x="80" y="244" fill="#475569" font-size="14">单次查询需传输数百 MB</text>
+    <text x="80" y="276" fill="#475569" font-size="14">再用 pandas 分组求和</text>
+    <line x1="80" y1="300" x2="432" y2="300" stroke="#f0c4c4" stroke-width="1"/>
+    <text x="80" y="332" fill="#dc2626" font-size="22" font-weight="bold">数十秒</text>
+    <text x="196" y="332" fill="#94a3b8" font-size="12">响应时间量级</text>
+    <text x="80" y="358" fill="#94a3b8" font-size="12">数据量越大越慢，且占满应用内存</text>
+
+    <text x="470" y="266" fill="#cbd5e1" font-size="24" font-weight="bold">VS</text>
+
+    <rect x="504" y="146" width="400" height="228" rx="8" fill="#f0fdf7" stroke="#9fdcc4" stroke-width="2"/>
+    <text x="528" y="182" fill="#0d9488" font-size="17" font-weight="bold">数据库聚合 ✅</text>
+    <text x="528" y="212" fill="#475569" font-size="14">GROUP BY 下推到 PostgreSQL</text>
+    <text x="528" y="244" fill="#475569" font-size="14">利用 7 个索引与执行计划优化</text>
+    <text x="528" y="276" fill="#475569" font-size="14">只返回聚合结果（几十行）</text>
+    <line x1="528" y1="300" x2="880" y2="300" stroke="#9fdcc4" stroke-width="1"/>
+    <text x="528" y="332" fill="#0d9488" font-size="22" font-weight="bold">0.45–4.03 s</text>
+    <text x="672" y="332" fill="#94a3b8" font-size="12">实测响应</text>
+    <text x="528" y="358" fill="#94a3b8" font-size="12">数据量增长时性能衰减更平缓</text>
+  </g>
+
+  <rect x="56" y="392" width="848" height="76" rx="8" fill="#0b1220"/>
+  <text x="80" y="420" fill="#8fa3c7" font-size="13" font-family="Microsoft YaHei">确立的原则</text>
+  <text x="80" y="448" fill="#e2e8f0" font-size="14" font-family="Microsoft YaHei">能在数据库完成的聚合不回传应用层；只有 z-score 这类需要跨行统计量的计算放在应用层</text>
+
+  <text x="904" y="506" fill="#94a3b8" font-size="12" text-anchor="end" font-family="Microsoft YaHei">11 / 25</text>
+</svg>

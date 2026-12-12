@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#ffffff"/>
+  <rect x="0" y="0" width="960" height="4" fill="#dc2626"/>
+
+  <text x="56" y="84" fill="#16223a" font-size="26" font-weight="bold" font-family="Microsoft YaHei">功能测试：四个用例，全部通过</text>
+  <text x="56" y="110" fill="#64748b" font-size="13" font-family="Microsoft YaHei">测试在云服务器真实环境执行，证据为公网截图与接口返回</text>
+
+  <rect x="56" y="132" width="848" height="36" fill="#eef2f7"/>
+  <g font-family="Microsoft YaHei" font-size="12" fill="#475569">
+    <text x="72" y="155">编号</text>
+    <text x="126" y="155">测试用例</text>
+    <text x="330" y="155">期望结果</text>
+    <text x="600" y="155">实际结果</text>
+    <text x="856" y="155">结论</text>
+  </g>
+
+  <g font-family="Microsoft YaHei" font-size="12">
+    <rect x="56" y="168" width="848" height="66" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="72" y="208" fill="#dc2626" font-weight="bold">T01</text>
+    <text x="126" y="196" fill="#16223a">访问大屏</text>
+    <text x="126" y="216" fill="#94a3b8" font-size="10">GET /</text>
+    <text x="330" y="196" fill="#475569">7 类图表与异常表</text>
+    <text x="330" y="216" fill="#475569">全部渲染出数据</text>
+    <text x="600" y="196" fill="#334155">6 指标卡 + 7 图有数据</text>
+    <text x="600" y="216" fill="#334155">异常表 10 条</text>
+    <text x="856" y="206" fill="#0d9488" font-weight="bold">通过</text>
+
+    <rect x="56" y="234" width="848" height="66" fill="#fafbfd" stroke="#e2e8f0"/>
+    <text x="72" y="274" fill="#dc2626" font-weight="bold">T02</text>
+    <text x="126" y="262" fill="#16223a">总览接口</text>
+    <text x="126" y="282" fill="#94a3b8" font-size="10">/api/overview</text>
+    <text x="330" y="262" fill="#475569">返回总额、笔数、</text>
+    <text x="330" y="282" fill="#475569">人数等汇总字段</text>
+    <text x="600" y="262" fill="#334155">1451786 条</text>
+    <text x="600" y="282" fill="#334155">23,548,856.19 元</text>
+    <text x="856" y="272" fill="#0d9488" font-weight="bold">通过</text>
+
+    <rect x="56" y="300" width="848" height="66" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="72" y="340" fill="#dc2626" font-weight="bold">T03</text>
+    <text x="126" y="328" fill="#16223a">异常检测</text>
+    <text x="126" y="348" fill="#94a3b8" font-size="10">?z=3&amp;limit=5</text>
+    <text x="330" y="328" fill="#475569">返回 z≥3 的</text>
+    <text x="330" y="348" fill="#475569">学生-月度样本</text>
+    <text x="600" y="328" fill="#334155">126 条命中</text>
+    <text x="600" y="348" fill="#334155">首条 z=21.52</text>
+    <text x="856" y="338" fill="#0d9488" font-weight="bold">通过</text>
+
+    <rect x="56" y="366" width="848" height="66" fill="#fafbfd" stroke="#e2e8f0"/>
+    <text x="72" y="406" fill="#dc2626" font-weight="bold">T04</text>
+    <text x="126" y="394" fill="#16223a">健康检查</text>
+    <text x="126" y="414" fill="#94a3b8" font-size="10">/health</text>
+    <text x="330" y="394" fill="#475569">服务状态与</text>
+    <text x="330" y="414" fill="#475569">数据库连通性</text>
+    <text x="600" y="394" fill="#334155">status ok</text>
+    <text x="600" y="414" fill="#334155">db:5432/ssp</text>
+    <text x="856" y="404" fill="#0d9488" font-weight="bold">通过</text>
+  </g>
+
+  <rect x="56" y="446" width="848" height="42" rx="6" fill="#f0fdf7"/>
+  <text x="76" y="472" fill="#0d9488" font-size="13" font-family="Microsoft YaHei">数据一致性：入库后校验 SELECT COUNT(*) 与 SUM(amount)，与生成时的值完全一致</text>
+
+  <text x="904" y="514" fill="#94a3b8" font-size="12" text-anchor="end" font-family="Microsoft YaHei">22 / 25</text>
+</svg>

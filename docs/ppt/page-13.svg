@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <marker id="ar3" orient="auto-start-reverse" markerWidth="7" markerHeight="7" refX="5" refY="2.5">
+      <path d="M0,0 L5,2.5 L0,5 z" fill="#cbd5e1"/>
+    </marker>
+  </defs>
+  <rect width="960" height="540" fill="#ffffff"/>
+  <rect x="0" y="0" width="960" height="4" fill="#ea8a1f"/>
+
+  <text x="56" y="84" fill="#16223a" font-size="26" font-weight="bold" font-family="Microsoft YaHei">模块1　数据生成与批量入库</text>
+  <text x="56" y="110" fill="#64748b" font-size="13" font-family="Microsoft YaHei">目标：按真实校园消费规律生成规模足够大、结构足够真实的数据集，并高效写入数据库</text>
+
+  <g font-family="Microsoft YaHei">
+    <text x="56" y="146" fill="#94a3b8" font-size="12">生成流程</text>
+
+    <rect x="56" y="158" width="420" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="76" y="186" fill="#16223a" font-size="13">① 定义 4 个学期起止日期（2024-09 至 2026-06）</text>
+
+    <line x1="266" y1="202" x2="266" y2="222" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#ar3)"/>
+
+    <rect x="56" y="228" width="420" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="76" y="256" fill="#16223a" font-size="13">② 按“学生 × 日”展开，泊松分布定每人笔数</text>
+
+    <line x1="266" y1="272" x2="266" y2="292" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#ar3)"/>
+
+    <rect x="56" y="298" width="420" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="76" y="326" fill="#16223a" font-size="13">③ 按小时权重表分配消费时刻与商户</text>
+
+    <line x1="266" y1="342" x2="266" y2="362" stroke="#cbd5e1" stroke-width="1.5" marker-end="url(#ar3)"/>
+
+    <rect x="56" y="368" width="420" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="76" y="396" fill="#16223a" font-size="13">④ pandas 分块 200k 写入并建立 5 个索引</text>
+
+    <text x="504" y="146" fill="#94a3b8" font-size="12">刻意埋入的五类规律（用于验证分析能力）</text>
+
+    <rect x="504" y="158" width="400" height="200" rx="6" fill="#fef9f0" stroke="#e8c08a" stroke-width="1"/>
+    <g font-size="13" fill="#475569">
+      <circle cx="524" cy="184" r="3" fill="#ea8a1f"/>
+      <text x="540" y="189">开学前两周消费抬升 +25%</text>
+      <circle cx="524" cy="218" r="3" fill="#ea8a1f"/>
+      <text x="540" y="223">期末（最后 12%）下降 −12%</text>
+      <circle cx="524" cy="252" r="3" fill="#ea8a1f"/>
+      <text x="540" y="257">周末在校消费下降 −18%</text>
+      <circle cx="524" cy="286" r="3" fill="#ea8a1f"/>
+      <text x="540" y="291">11 月双十一：超市类上浮 20%–90%</text>
+      <circle cx="524" cy="320" r="3" fill="#ea8a1f"/>
+      <text x="540" y="325">随机 18 人某月放大 3–6 倍（异常检测的 ground truth）</text>
+    </g>
+
+    <rect x="504" y="372" width="400" height="80" rx="6" fill="#0b1220"/>
+    <text x="524" y="400" fill="#8fa3c7" font-size="12">运行结果</text>
+    <text x="524" y="424" fill="#ffffff" font-size="17" font-weight="bold">1,451,786 行　143.8 秒</text>
+    <text x="524" y="444" fill="#8fa3c7" font-size="12">金额 23,548,856.19 元，校验一致</text>
+  </g>
+
+  <text x="56" y="448" fill="#64748b" font-size="12" font-family="Microsoft YaHei">固定随机种子 20241116 —— 任何人重跑都得到完全一致的数据</text>
+
+  <text x="904" y="506" fill="#94a3b8" font-size="12" text-anchor="end" font-family="Microsoft YaHei">13 / 25</text>
+</svg>
