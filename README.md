@@ -206,3 +206,14 @@ http://<公网IP>:8000/
 
 **Q：数据量能撑多大？**
 当前 145 万行、SQLite 335 MB，主要分析接口 1–2 秒。再上一个量级需要给 `transactions` 加分区表或改用列存（如 ClickHouse）。
+## 部署前配置数据库口令
+
+数据库口令通过环境变量注入，不写入版本库：
+
+```bash
+cp .env.example .env
+# 编辑 .env，把 POSTGRES_PASSWORD 改成你自己的口令
+docker compose up -d
+```
+
+`.env` 已在 `.gitignore` 中排除。

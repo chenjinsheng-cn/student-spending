@@ -4,7 +4,8 @@ services:
     container_name: ssp-db
     environment:
       POSTGRES_USER: ssp
-      POSTGRES_PASSWORD: ssp_pwd_2026
+      # 口令从 .env 读取（见 .env.example），不写入版本库
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?please set POSTGRES_PASSWORD in .env}
       POSTGRES_DB: ssp
       TZ: Asia/Shanghai
     volumes:
@@ -24,7 +25,8 @@ services:
     image: student-spending:1.0.0
     container_name: ssp-app
     environment:
-      DATABASE_URL: postgresql+psycopg2://ssp:ssp_pwd_2026@db:5432/ssp
+      # 同上，口令通过 .env 注入
+      DATABASE_URL: postgresql+psycopg2://ssp:${POSTGRES_PASSWORD:?}@db:5432/ssp
       TZ: Asia/Shanghai
     ports:
       - "8000:8000"
